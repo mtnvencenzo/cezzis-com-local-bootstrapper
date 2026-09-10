@@ -23,6 +23,50 @@ This repository provides a bootstrapper for Cezzis.com, designed to facilitate t
 
 The bootstrapper provides a runtime process to create and configure instances of Kafka, RabbitMQ, and Azure Blob Storage. Each command is modular and can be extended or customized for additional services.
 
+## Getting Started
+
+### Prerequisites
+- Python 3.12 through 3.14
+- Poetry for dependency management
+- Access to the local Kubernetes and Dapr development environment when using the recommended debug workflow
+
+### Install Poetry
+
+Install Poetry once for your Ubuntu user. You can run these commands from any directory:
+
+```bash
+sudo apt update
+sudo apt install -y pipx
+pipx ensurepath
+```
+
+Open a new terminal, then install Poetry and verify it:
+
+```bash
+pipx install poetry
+poetry --version
+```
+
+`pipx` keeps Poetry and its own dependencies separate from the system Python and from project dependencies.
+
+### Installation
+
+Run the following commands from this repository's root directory, where `pyproject.toml` is located:
+
+```bash
+cd ~/Github/cezzis-com-accounts-api
+poetry config virtualenvs.in-project true
+poetry env use python3
+```
+
+This creates a separate `.venv` directory in the repository. Repeat these project setup commands for each Poetry repository; do not repeat the Poetry installation.
+
+Install dependencies using the standard repository workflow:
+
+```bash
+make install
+```
+
 ## ArgoCD Installation
 
 Install the ArgoCD Application and ImageUpdater CR:
