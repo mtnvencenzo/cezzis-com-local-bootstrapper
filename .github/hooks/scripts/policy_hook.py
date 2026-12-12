@@ -152,12 +152,8 @@ if event_name == "pretooluse":
         sys.exit(0)
 
 if event_name == "posttooluse":
-    code_touched = tool_name in EDIT_TOOLS and re.search(
-        r"src/.*\.py|test/.*\.py", paths_text, re.IGNORECASE
-    )
-    infra_touched = tool_name in EDIT_TOOLS and re.search(
-        r"\.iac/.*\.(yml|yaml)", paths_text, re.IGNORECASE
-    )
+    code_touched = tool_name in EDIT_TOOLS and re.search(r"src/.*\.py|test/.*\.py", paths_text, re.IGNORECASE)
+    infra_touched = tool_name in EDIT_TOOLS and re.search(r"\.iac/.*\.(yml|yaml)", paths_text, re.IGNORECASE)
     workflow_touched = tool_name in EDIT_TOOLS and re.search(
         r"\.github/workflows/.*\.(yml|yaml)", paths_text, re.IGNORECASE
     )
