@@ -33,6 +33,14 @@
             "arguments": {}
         },
         {
+            "name": "cocktail-analytics-events-topic",
+            "type": "topic",
+            "durable": true,
+            "auto_delete": false,
+            "internal": false,
+            "arguments": {}
+        },
+        {
             "name": "ingredient-updates-topic",
             "type": "topic",
             "durable": true,
@@ -131,7 +139,11 @@
             "arguments": {}
         },
         {
-            "name": "accounts-sync-ingredient-updates-queue-dlx",
+            "name": "cocktail-analytics-queue",
+            "arguments": {}
+        },
+        {
+            "name": "cocktail-analytics-queue-dlx",
             "arguments": {}
         }
     ],
@@ -211,6 +223,13 @@
             "destination": "cocktail-updates-scheduled-queue",
             "destination_type": "queue",
             "routing_key": "cocktail.*.updated-scheduled",
+            "arguments": {}
+        },
+        {
+            "source": "cocktail-analytics-events-topic",
+            "destination": "cocktail-analytics-queue",
+            "destination_type": "queue",
+            "routing_key": "cocktail.*.recorded",
             "arguments": {}
         },
         {
@@ -295,6 +314,13 @@
             "destination": "accounts-sync-ingredient-updates-queue-dlx",
             "destination_type": "queue",
             "routing_key": "ingredient.*.updated",
+            "arguments": {}
+        },
+        {
+            "source": "deadletter-topic",
+            "destination": "cocktail-analytics-queue-dlx",
+            "destination_type": "queue",
+            "routing_key": "cocktail.*.recorded",
             "arguments": {}
         }
     ]
