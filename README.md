@@ -103,5 +103,22 @@ kubectl delete -f https://raw.githubusercontent.com/mtnvencenzo/cezzis-com-local
 
 ```
 
+## Troubleshooting
+
+### Stuck bootstrapper Jobs after an image update
+
+When the image updater bumps the bootstrapper image, ArgoCD force-replaces the bootstrapper Jobs (`Replace=true,Force=true`). On k3s (v1.35.x) the job controller can orphan the recreated Jobs: they stay at `Running 0/1` with no pods, the ArgoCD apps remain on "Progressing", and the topology the bootstrapper declares (RabbitMQ exchanges, queues and bindings) never appears.
+
+Delete the stuck Jobs; ArgoCD's self-heal recreates them and they complete within seconds:
+
+```shell
+# Delete the stuck bootstrapper Jobs (safe: ArgoCD recreates them via selfHeal)
+kubectl delete job -n cezzis cezzis-com-local-bootstrapper cezzis-com-local-bootstrapper-cloudsync
+
+# Verify: both jobs should show Complete 1/1 and both apps Synced + Healthy
+kubectl get jobs -n cezzis
+kubectl get applications.argoproj.io -n argocd
+```
+
 ## License
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
