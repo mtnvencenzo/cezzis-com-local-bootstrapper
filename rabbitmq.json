@@ -41,6 +41,14 @@
             "arguments": {}
         },
         {
+            "name": "app-logs-topic",
+            "type": "topic",
+            "durable": true,
+            "auto_delete": false,
+            "internal": false,
+            "arguments": {}
+        },
+        {
             "name": "ingredient-updates-topic",
             "type": "topic",
             "durable": true,
@@ -145,6 +153,22 @@
         {
             "name": "cocktail-analytics-queue-dlx",
             "arguments": {}
+        },
+        {
+            "name": "app-exceptions-queue",
+            "arguments": {}
+        },
+        {
+            "name": "app-exceptions-queue-dlx",
+            "arguments": {}
+        },
+        {
+            "name": "account-auth-events-queue",
+            "arguments": {}
+        },
+        {
+            "name": "account-auth-events-queue-dlx",
+            "arguments": {}
         }
     ],
     "bindings": [
@@ -230,6 +254,27 @@
             "destination": "cocktail-analytics-queue",
             "destination_type": "queue",
             "routing_key": "cocktail.*.recorded",
+            "arguments": {}
+        },
+        {
+            "source": "app-logs-topic",
+            "destination": "app-exceptions-queue",
+            "destination_type": "queue",
+            "routing_key": "app.exception",
+            "arguments": {}
+        },
+        {
+            "source": "app-logs-topic",
+            "destination": "account-auth-events-queue",
+            "destination_type": "queue",
+            "routing_key": "account.login.succeeded",
+            "arguments": {}
+        },
+        {
+            "source": "app-logs-topic",
+            "destination": "account-auth-events-queue",
+            "destination_type": "queue",
+            "routing_key": "account.registered",
             "arguments": {}
         },
         {
@@ -321,6 +366,27 @@
             "destination": "cocktail-analytics-queue-dlx",
             "destination_type": "queue",
             "routing_key": "cocktail.*.recorded",
+            "arguments": {}
+        },
+        {
+            "source": "deadletter-topic",
+            "destination": "app-exceptions-queue-dlx",
+            "destination_type": "queue",
+            "routing_key": "app.exception",
+            "arguments": {}
+        },
+        {
+            "source": "deadletter-topic",
+            "destination": "account-auth-events-queue-dlx",
+            "destination_type": "queue",
+            "routing_key": "account.login.succeeded",
+            "arguments": {}
+        },
+        {
+            "source": "deadletter-topic",
+            "destination": "account-auth-events-queue-dlx",
+            "destination_type": "queue",
+            "routing_key": "account.registered",
             "arguments": {}
         }
     ]
